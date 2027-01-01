@@ -1,0 +1,27 @@
+<!-- DATA WEBSITE -->
+<section id="websiteData" class="page">
+  <header class="topbar">
+    <button type="button" class="back-button" data-page="data">‹ Kembali</button>
+    <strong>RIWAYAT PENGELUARAN</strong>
+  </header>
+
+  <main class="container">
+    <h1>Riwayat Pengeluaran</h1>
+
+    <label for="monthFilter">Pilih Bulan</label>
+    <input type="month" id="monthFilter">
+
+    <div class="total-card">
+      <small>Total Pengeluaran</small>
+      <h2 id="totalAmount">Rp0</h2>
+    </div>
+
+    <button type="button" id="refreshButton" class="outline-button">
+      ↻ Perbarui Data
+    </button>
+
+    <div id="expenseList">
+      <p class="empty-state">Data belum dimuat.</p>
+    </div>
+  </main>
+</section>
