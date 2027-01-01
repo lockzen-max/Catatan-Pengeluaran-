@@ -4,8 +4,8 @@
 
 const PIN_RAHASIA = "123456";
 
-// Ganti jika kamu membuat New Deployment baru di Google Apps Script
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4c6v3zybzW223bOz1mqc8iUr3tkhX_dnSauHWxP333Zg3zsYahB-vbdRUO6sgXhutjw/exec://script.google.com/macros/s/AKfycbzpcemNArazd67nAHjPZc9W0DLRbHAQu6Rn1UOTjHsxxzcjvShlLVUsRZTSa84QdMqW/exec";
+// Ganti jika membuat New Deployment baru di Google Apps Script
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpcemNArazd67nAHjPZc9W0DLRbHAQu6Rn1UOTjHsxxzcjvShlLVUsRZTSa84QdMqW/exec";
 
 // URL Google Spreadsheet
 const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1v6IUW5gdSc9HyQzGVHFErDnSWiKXlPO_vvP8sH8NX_c/edit";
@@ -331,6 +331,5 @@ function renderExpenses() {
 // FILTER DAN REFRESH
 // ======================================
 
-// Saat bulan diganti, ambil ulang dari sheet bulan tersebut (jika kosong, ambil semua)
 document.getElementById("monthFilter")?.addEventListener("change", loadExpenses);
 document.getElementById("refreshButton")?.addEventListener("click", loadExpenses);
