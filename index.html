@@ -1,27 +1,175 @@
-<!-- DATA WEBSITE -->
-<section id="websiteData" class="page">
-  <header class="topbar">
-    <button type="button" class="back-button" data-page="data">‹ Kembali</button>
-    <strong>RIWAYAT PENGELUARAN</strong>
-  </header>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pengeluaran</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <main class="container">
-    <h1>Riwayat Pengeluaran</h1>
-
-    <label for="monthFilter">Pilih Bulan</label>
-    <input type="month" id="monthFilter">
-
-    <div class="total-card">
-      <small>Total Pengeluaran</small>
-      <h2 id="totalAmount">Rp0</h2>
+  <!-- HALAMAN PEMBUKA -->
+  <section id="splash" class="page active">
+    <div class="splash-content">
+      <div class="rings" id="enterButton" role="button" tabindex="0" aria-label="Masuk">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+        <div class="ring ring-5"></div>
+        <div class="ring-center">MASUK</div>
+      </div>
+      <h1>SISTEM PENGELUARAN</h1>
+      <p>CATATAN KEUANGAN PRIBADI</p>
+      <small>Ketuk lingkaran untuk melanjutkan</small>
     </div>
+  </section>
 
-    <button type="button" id="refreshButton" class="outline-button">
-      ↻ Perbarui Data
-    </button>
-
-    <div id="expenseList">
-      <p class="empty-state">Data belum dimuat.</p>
+  <!-- HALAMAN LOGIN PIN -->
+  <section id="login" class="page">
+    <div class="login-box">
+      <div class="star">&#10022;</div>
+      <h1>Masukkan PIN</h1>
+      <p>Gunakan PIN 6 digit untuk membuka dashboard</p>
+      <input type="password" id="pinInput" maxlength="6" inputmode="numeric" placeholder="••••••">
+      <button type="button" id="loginButton" class="gold-button">MASUK</button>
+      <p id="pinMessage" class="message"></p>
     </div>
-  </main>
-</section>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page">
+    <header class="topbar">
+      <div>
+        <strong>DASHBOARD</strong>
+        <small>Sistem Pencatatan Pengeluaran</small>
+      </div>
+      <button type="button" id="logoutButton" class="logout-button">Keluar</button>
+    </header>
+
+    <main class="container">
+      <span class="eyebrow">MENU UTAMA</span>
+      <h1>Kelola Pengeluaran</h1>
+      <p class="subtitle">Pilih menu di bawah untuk mencatat pengeluaran baru atau melihat riwayat data dari Google Sheets.</p>
+
+      <button type="button" class="menu-card" data-page="inputData">
+        <div class="menu-icon">+</div>
+        <div>
+          <strong>Catat Pengeluaran</strong>
+          <small>Tambah transaksi baru ke Google Sheets</small>
+        </div>
+        <span class="arrow">&rsaquo;</span>
+      </button>
+
+      <button type="button" class="menu-card" data-page="data">
+        <div class="menu-icon">&#9776;</div>
+        <div>
+          <strong>Lihat Data</strong>
+          <small>Riwayat pengeluaran &amp; akses Spreadsheet</small>
+        </div>
+        <span class="arrow">&rsaquo;</span>
+      </button>
+    </main>
+  </section>
+
+  <!-- INPUT DATA -->
+  <section id="inputData" class="page">
+    <header class="topbar">
+      <button type="button" class="back-button" data-page="dashboard">&lsaquo; Kembali</button>
+      <strong>CATAT PENGELUARAN</strong>
+    </header>
+
+    <main class="container">
+      <h1>Tambah Pengeluaran</h1>
+      <p class="subtitle">Isi data dengan lengkap lalu simpan ke Spreadsheet.</p>
+
+      <form id="expenseForm">
+        <label for="date">Tanggal</label>
+        <input type="date" id="date" required>
+
+        <label for="category">Kategori</label>
+        <select id="category" required>
+          <option value="">-- Pilih Kategori --</option>
+          <option value="Makan & Minum">Makan &amp; Minum</option>
+          <option value="Transportasi">Transportasi</option>
+          <option value="Belanja">Belanja</option>
+          <option value="Tagihan">Tagihan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+
+        <label for="amount">Nominal (Rp)</label>
+        <input type="number" id="amount" min="1" placeholder="Contoh: 25000" required>
+
+        <label for="description">Keterangan</label>
+        <textarea id="description" rows="3" placeholder="Opsional"></textarea>
+
+        <button type="submit" id="saveButton" class="gold-button">SIMPAN PENGELUARAN</button>
+        <p id="saveMessage" class="message"></p>
+      </form>
+    </main>
+  </section>
+
+  <!-- MENU DATA -->
+  <section id="data" class="page">
+    <header class="topbar">
+      <button type="button" class="back-button" data-page="dashboard">&lsaquo; Kembali</button>
+      <strong>DATA PENGELUARAN</strong>
+    </header>
+
+    <main class="container">
+      <h1>Sumber Data</h1>
+      <p class="subtitle">Pilih cara melihat data pengeluaran kamu.</p>
+
+      <button type="button" class="menu-card" data-page="websiteData">
+        <div class="menu-icon">&#128202;</div>
+        <div>
+          <strong>Riwayat di Website</strong>
+          <small>Lihat ringkasan &amp; filter per bulan</small>
+        </div>
+        <span class="arrow">&rsaquo;</span>
+      </button>
+
+      <button type="button" id="spreadsheetButton" class="menu-card">
+        <div class="menu-icon">&#128196;</div>
+        <div>
+          <strong>Buka Google Sheets</strong>
+          <small>Lihat &amp; kelola langsung di Spreadsheet</small>
+        </div>
+        <span class="arrow">&rsaquo;</span>
+      </button>
+    </main>
+  </section>
+
+  <!-- DATA WEBSITE -->
+  <section id="websiteData" class="page">
+    <header class="topbar">
+      <button type="button" class="back-button" data-page="data">&lsaquo; Kembali</button>
+      <strong>RIWAYAT PENGELUARAN</strong>
+    </header>
+
+    <main class="container">
+      <h1>Riwayat Pengeluaran</h1>
+
+      <label for="monthFilter">Pilih Bulan</label>
+      <input type="month" id="monthFilter">
+
+      <div class="total-card">
+        <small>Total Pengeluaran</small>
+        <h2 id="totalAmount">Rp0</h2>
+      </div>
+
+      <button type="button" id="refreshButton" class="outline-button">
+        &#8635; Perbarui Data
+      </button>
+
+      <div id="expenseList">
+        <p class="empty-state">Data belum dimuat.</p>
+      </div>
+    </main>
+  </section>
+
+  <footer>SISTEM PENGELUARAN</footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
