@@ -91,34 +91,11 @@ body {
   animation: glow 3s ease-in-out infinite alternate;
 }
 
-.ring-1 {
-  width: 100%;
-  height: 100%;
-}
-
-.ring-2 {
-  width: 80%;
-  height: 80%;
-  animation-delay: .3s;
-}
-
-.ring-3 {
-  width: 60%;
-  height: 60%;
-  animation-delay: .6s;
-}
-
-.ring-4 {
-  width: 40%;
-  height: 40%;
-  animation-delay: .9s;
-}
-
-.ring-5 {
-  width: 22%;
-  height: 22%;
-  animation-delay: 1.2s;
-}
+.ring-1 { width: 100%; height: 100%; }
+.ring-2 { width: 80%; height: 80%; animation-delay: .3s; }
+.ring-3 { width: 60%; height: 60%; animation-delay: .6s; }
+.ring-4 { width: 40%; height: 40%; animation-delay: .9s; }
+.ring-5 { width: 22%; height: 22%; animation-delay: 1.2s; }
 
 .ring-center {
   width: 16%;
@@ -139,7 +116,6 @@ body {
     opacity: .4;
     transform: scale(.96);
   }
-
   to {
     opacity: 1;
     transform: scale(1.04);
@@ -436,23 +412,9 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .container {
-    margin-top: 35px;
-  }
-
-  .menu-card {
-    padding: 18px 14px;
-  }
-
-  form {
-    padding: 18px;
-  }
-
-  .topbar {
-    padding: 13px 4%;
-  }
-
-  .login-box h1 {
-    font-size: 25px;
-  }
+  .container { margin-top: 35px; }
+  .menu-card { padding: 18px 14px; }
+  form { padding: 18px; }
+  .topbar { padding: 13px 4%; }
+  .login-box h1 { font-size: 25px; }
 }
